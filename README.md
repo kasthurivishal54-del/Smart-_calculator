@@ -1,10 +1,42 @@
-# SmartCalc Pro — Smart Calculator Web Application
+# Smart Calculator
 
-A static, deployment-ready Smart Calculator web project featuring:
-- **Arithmetic Operations:** Addition (`+`), Subtraction (`−`), Multiplication (`×`), and Division (`÷`) with operator precedence and division-by-zero protection.
-- **Smart Percentage Engine:** Supports both contextual percentages (e.g., `2,450.75 + 18% = 2,891.885` for tax/discounts) and standalone ratio conversions (`25% = 0.25`).
-- **Decimal Precision:** IEEE-754 floating-point rounding correction with live decimal place tracking.
-- **Fixed Simulated Calculation History:** Pre-loaded with realistic financial, tax, discount, and decimal audit records so the site looks complete immediately upon deployment, plus live history logging, category filtering, one-click result reload, and a **Reset Sample Data** button.
+A responsive browser-based calculator built with **HTML, CSS and JavaScript**.
 
-## Deployment
-No build tools or backend servers required. Upload the contents of this folder directly to **Netlify**, **Vercel**, **GitHub Pages**, or any static web host.
+## Features
+- Addition, subtraction, multiplication and division
+- Percentage and decimal calculations
+- Calculation history (saved in browser `localStorage`)
+- Clickable history items to reuse previous results
+- Keyboard support: digits, `+ - * / %`, Enter, Backspace and Escape
+- Dark and light themes
+- Responsive layout for desktop and mobile
+
+## Run locally
+1. Download or clone this repository.
+2. Open `index.html` in any modern browser.
+
+No installation, build tools or backend are required.
+
+## Publish with GitHub
+1. Sign in to [GitHub](https://github.com/).
+2. Select **New repository** and name it `smart-calculator`.
+3. Choose Public or Private, then create the repository.
+4. Extract this project ZIP.
+5. Upload the files and folders (`index.html`, `style.css`, `script.js`, `README.md`) to the repository, or use Git:
+
+```bash
+git init
+git add .
+git commit -m "Initial Smart Calculator project"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/smart-calculator.git
+git push -u origin main
+```
+
+Replace `YOUR-USERNAME` with your GitHub username.
+
+## GitHub Pages (optional)
+In the repository, open **Settings → Pages**. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save. GitHub will provide a public website link after deployment.
+
+## Note about percentage
+A standalone percentage is treated as a fraction of 100 (for example, `25%` equals `0.25`).

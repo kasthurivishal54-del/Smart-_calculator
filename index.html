@@ -3,145 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartCalc Pro — Interactive Arithmetic &amp; History Engine</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#101522" />
+  <title>Smart Calculator</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-glow"></div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">∑</span><div><h1>Smart Calculator</h1><p>Simple calculations, smarter experience</p></div></div>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+    </header>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">∑</div>
-      <div>
-        <h1>SmartCalc <span class="badge">v2.4</span></h1>
-        <p class="subtitle">Precision Arithmetic, Percentage &amp; Audit Tape</p>
-      </div>
-    </div>
-    <div class="topbar-meta">
-      <div class="status-pill">
-        <span class="dot"></span> Precision Mode: IEEE-754 Corrected
-      </div>
-      <button id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="5"></circle>
-          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <!-- Left Column: Calculator Unit -->
-    <section class="calc-card" aria-label="Smart Calculator">
-      <div class="calc-header">
-        <span class="mode-tag">STANDARD + PERCENTAGE</span>
-        <span class="kbd-hint">Keyboard Supported</span>
-      </div>
-
-      <div class="display-panel">
-        <div class="expression-row">
-          <span id="expressionDisplay" class="expression-text">2,450.75 + 18%</span>
+    <section class="workspace">
+      <section class="calculator panel" aria-label="Calculator">
+        <div class="display">
+          <div id="expression" class="expression" aria-live="polite"></div>
+          <div id="result" class="result" aria-live="polite">0</div>
         </div>
-        <div class="result-row">
-          <span id="resultDisplay" class="result-text">2,891.885</span>
-          <button id="copyResultBtn" class="copy-btn" title="Copy Result">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span id="copyLabel">Copy</span>
-          </button>
+        <div class="keys">
+          <button class="key utility" data-action="clear">AC</button>
+          <button class="key utility" data-action="delete">⌫</button>
+          <button class="key utility" data-value="%">%</button>
+          <button class="key operator" data-value="÷">÷</button>
+
+          <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="×">×</button>
+          <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="−">−</button>
+          <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+          <button class="key zero" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button>
         </div>
-        <div class="quick-stats">
-          <span id="decimalInfo">Precision: 3 decimals</span>
-          <span id="lastActionInfo">Preloaded Session Active</span>
-        </div>
-      </div>
+        <p class="hint">Tip: You can also use your keyboard.</p>
+      </section>
 
-      <div class="keypad">
-        <!-- Row 1 -->
-        <button class="key key-func" data-action="clear-all">AC</button>
-        <button class="key key-func" data-action="backspace" aria-label="Backspace">⌫</button>
-        <button class="key key-func" data-action="percent">%</button>
-        <button class="key key-op" data-value="/">÷</button>
-
-        <!-- Row 2 -->
-        <button class="key" data-value="7">7</button>
-        <button class="key" data-value="8">8</button>
-        <button class="key" data-value="9">9</button>
-        <button class="key key-op" data-value="*">×</button>
-
-        <!-- Row 3 -->
-        <button class="key" data-value="4">4</button>
-        <button class="key" data-value="5">5</button>
-        <button class="key" data-value="6">6</button>
-        <button class="key key-op" data-value="-">−</button>
-
-        <!-- Row 4 -->
-        <button class="key" data-value="1">1</button>
-        <button class="key" data-value="2">2</button>
-        <button class="key" data-value="3">3</button>
-        <button class="key key-op" data-value="+">+</button>
-
-        <!-- Row 5 -->
-        <button class="key" data-action="toggle-sign">±</button>
-        <button class="key" data-value="0">0</button>
-        <button class="key" data-value=".">.</button>
-        <button class="key key-equals" data-action="equals">=</button>
-      </div>
+      <aside class="history panel">
+        <div class="history-heading"><div><h2>History</h2><p>Your recent calculations</p></div><button id="clearHistory" class="clear-history">Clear</button></div>
+        <div id="historyList" class="history-list"><div class="empty">No calculations yet.<br/>Your history will appear here.</div></div>
+      </aside>
     </section>
-
-    <!-- Right Column: Fixed Simulated Calculation History & Live Tape -->
-    <section class="history-card" aria-label="Calculation History">
-      <div class="history-header">
-        <div>
-          <h2>Calculation History</h2>
-          <p class="history-sub">Live audit log &amp; pre-populated sample records</p>
-        </div>
-        <div class="history-actions">
-          <button id="resetDemoBtn" class="btn-secondary" title="Restore Fixed Sample Data">Reset Sample Data</button>
-          <button id="clearHistoryBtn" class="btn-danger" title="Clear History">Clear</button>
-        </div>
-      </div>
-
-      <!-- Summary Metrics Strip -->
-      <div class="metrics-bar">
-        <div class="metric">
-          <span class="metric-label">Total Entries</span>
-          <strong id="totalCountMetric">6</strong>
-        </div>
-        <div class="metric">
-          <span class="metric-label">Latest Result</span>
-          <strong id="latestResultMetric">2,891.885</strong>
-        </div>
-        <div class="metric">
-          <span class="metric-label">Operations</span>
-          <strong id="opsSummaryMetric">+, −, ×, ÷, %</strong>
-        </div>
-      </div>
-
-      <!-- Filter Tabs -->
-      <div class="filter-bar">
-        <button class="filter-chip active" data-filter="all">All Records</button>
-        <button class="filter-chip" data-filter="percentage">Percentage (%)</button>
-        <button class="filter-chip" data-filter="decimal">Decimals</button>
-        <button class="filter-chip" data-filter="arithmetic">Arithmetic</button>
-      </div>
-
-      <!-- History List -->
-      <div id="historyList" class="history-list">
-        <!-- Populated automatically by script.js with fixed simulated dataset -->
-      </div>
-
-      <div class="history-footer">
-        <span>Click any history item to load its result back into the calculator.</span>
-      </div>
-    </section>
+    <footer>Smart Calculator <span>•</span> Built with HTML, CSS & JavaScript</footer>
   </main>
-
   <script src="script.js"></script>
 </body>
 </html>
